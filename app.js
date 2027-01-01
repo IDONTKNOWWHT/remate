@@ -7,27 +7,60 @@ let page=0,shown=[],startX=0,startY=0,lastSwipe=0,touching=false;
 const spread=(n)=>wide.matches?Math.floor(n/2)*2:n;
 const selectedRange=()=>wide.matches?[page,page+1].filter(n=>n<pages.length):[page];
 const bounds=(n)=>Math.max(0,Math.min(pages.length-1,n));
-function render(direction){
+let flipTimer=0,flipping=false;
+const reduced=matchMedia("(prefers-reduced-motion:reduce)");
+function makePage(n){
+ const item=pages[n],btn=document.createElement("button");
+ btn.type="button";btn.className="book-page";
+ if(!item){btn.classList.add("blank-page");btn.disabled=true;btn.setAttribute("aria-hidden","true");return btn}
+ btn.setAttribute("aria-label",item.label+" 확대");
+ const img=new Image();img.src=item.file;img.alt=item.label+" 상세 브로슈어";img.width=1080;img.height=1620;img.decoding="async";
+ btn.append(img);btn.addEventListener("click",()=>{if(!flipping&&Date.now()-lastSwipe>350)showImage(item.file,item.label)});return btn;
+}
+function render(){
  page=spread(bounds(page));shown=selectedRange();book.replaceChildren();book.className="book-pages"+(shown.length===1?" single":"");
- for(const n of shown){
-   const item=pages[n], btn=document.createElement("button");
-   btn.type="button";btn.className="book-page";btn.setAttribute("aria-label",item.label+" 확대");
-   const img=new Image();img.src=item.file;img.alt=item.label+" 상세 브로슈어";img.width=1080;img.height=1620;img.decoding="async";
-   btn.append(img);btn.addEventListener("click",()=>{if(Date.now()-lastSwipe>350)showImage(item.file,item.label)});book.append(btn);
- }
- if(direction){book.classList.add("turning",direction);book.addEventListener("animationend",()=>book.classList.remove("turning","next","prev"),{once:true})}
+ for(const n of shown)book.append(makePage(n));
  const first=shown[0]+1,last=shown.at(-1)+1;
  status.textContent=(first===last?first:first+"–"+last)+" / "+pages.length;
  label.textContent=shown.map(n=>pages[n].label).join(" / ");progress.style.width=(last/pages.length*100)+"%";
  previous.disabled=edgePrev.disabled=page===0;next.disabled=edgeNext.disabled=shown.at(-1)===pages.length-1;
  grid.querySelectorAll("button").forEach((btn)=>btn.setAttribute("aria-current",shown.includes(Number(btn.dataset.page))?"true":"false"));
- for(const n of [shown.at(-1)+1,shown.at(-1)+2,page-1]){if(n>=0&&n<pages.length){const img=new Image();img.src=pages[n].file;}}
+ for(const n of [shown.at(-1)+1,shown.at(-1)+2,page-1,page-2]){if(n>=0&&n<pages.length){const img=new Image();img.src=pages[n].file;}}
 }
-function goto(n,direction){const target=spread(bounds(n));if(target===page)return;page=target;render(direction)}
+function finishFlip(){
+ if(!flipping)return;
+ flipping=false;clearTimeout(flipTimer);flipTimer=0;render();
+}
+function sheetFace(n,side){
+ const face=document.createElement("div");face.className="flip-face flip-"+side;
+ if(pages[n]){const img=new Image();img.src=pages[n].file;img.alt="";img.width=1080;img.height=1620;face.append(img)}
+ return face;
+}
+function goto(n,direction){
+ const target=spread(bounds(n));if(target===page||flipping)return;
+ const old=shown.slice(),forward=direction==="next"||(direction!=="prev"&&target>page),isWide=wide.matches;
+ page=target;render();
+ if(reduced.matches||!old.length)return;
+ const targetPages=shown.slice();
+ if(isWide){
+   book.classList.remove("single");book.replaceChildren(
+     makePage(forward?old[0]:targetPages[0]),
+     makePage(forward?targetPages[1]:old[1])
+   );
+ }
+ flipping=true;book.classList.add("is-flipping",forward?"flip-forward":"flip-backward");
+ const sheet=document.createElement("div");sheet.className="flip-sheet";sheet.setAttribute("aria-hidden","true");
+ const front=isWide?(forward?old[1]:old[0]):old[0];
+ const back=isWide?(forward?targetPages[0]:targetPages[1]):undefined;
+ sheet.append(sheetFace(front,"front"),sheetFace(back,"back"));
+ book.append(sheet);
+ sheet.addEventListener("animationend",e=>{if(e.target===sheet)finishFlip()},{once:true});
+ flipTimer=setTimeout(finishFlip,1100);
+}
 function turn(delta){if(delta>0&&!next.disabled)goto(shown.at(-1)+1,"next");if(delta<0&&!previous.disabled)goto(page-1,"prev")}
 previous.addEventListener("click",()=>turn(-1));next.addEventListener("click",()=>turn(1));
 edgePrev.addEventListener("click",()=>{if(Date.now()-lastSwipe>350)turn(-1)});edgeNext.addEventListener("click",()=>{if(Date.now()-lastSwipe>350)turn(1)});
-wide.addEventListener("change",()=>render());
+wide.addEventListener("change",()=>{if(flipping)finishFlip();else render()});
 stage.addEventListener("touchstart",e=>{if(e.touches.length!==1){touching=false;return}touching=true;startX=e.touches[0].clientX;startY=e.touches[0].clientY},{passive:true});
 stage.addEventListener("touchend",e=>{if(!touching||!e.changedTouches.length)return;touching=false;const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.3){lastSwipe=Date.now();turn(dx<0?1:-1)}},{passive:true});
 stage.addEventListener("touchcancel",()=>touching=false,{passive:true});
