@@ -1,6 +1,6 @@
 "use strict";
 const units=["한결","듀크","트리","시온","펜","류","나츠","오토","지우","열","레븐","도제","트레","피어","퀸","세즈","세인","에틴","네브","벤티","아인","도스","트로","콰트"];
-const pages=[...units.map((name,i)=>({file:`unit-${String(i+1).padStart(2,"0")}.webp`,label:`UNIT ${String(i+1).padStart(2,"0")} · ${name}`,name})),{file:"guide.webp",label:"제품 공통 사용·A/S 안내"}];
+const pages=[...units.map((name,i)=>({file:`unit-${String(i+1).padStart(2,"0")}.webp?v=5`,label:`UNIT ${String(i+1).padStart(2,"0")} · ${name}`,name}))];
 const stage=document.getElementById("book-stage"), book=document.getElementById("book-pages"), status=document.getElementById("book-status"), previous=document.getElementById("prev"), next=document.getElementById("next"), label=document.getElementById("page-label"), progress=document.getElementById("book-progress"), grid=document.getElementById("index-grid"), wide=matchMedia("(min-width:721px)");
 const edgePrev=document.getElementById("edge-prev"),edgeNext=document.getElementById("edge-next");
 let page=0,shown=[],startX=0,startY=0,lastSwipe=0,touching=false;
@@ -70,4 +70,5 @@ const dialog=document.getElementById("image-dialog"), close=document.getElementB
 function showImage(file,name){returnFocus=document.activeElement;title.textContent=name;enlarged.src=file;enlarged.alt=name+" 원본 이미지";if(!dialog.open)dialog.showModal();document.body.classList.add("dialog-open");close.focus()}
 close.addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});dialog.addEventListener("close",()=>{document.body.classList.remove("dialog-open");if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true})});
 document.querySelectorAll(".zoom-link").forEach(button=>button.addEventListener("click",()=>showImage(button.dataset.image,button.dataset.title)));
+window.remate={units,showImage};
 render();

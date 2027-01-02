@@ -7,8 +7,12 @@
 <meta name="description" content="리메이트의 반려 안드로이드 수리·재생 서비스, 24기 제품 카탈로그 및 테스터 채용 안내.">
 <title>REMATE | 다시, 당신의 곁으로.</title>
 <link rel="icon" href="logo.png">
-<link rel="stylesheet" href="style.css?v=3">
-<script src="app.js?v=3" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
+<link rel="stylesheet" href="style.css?v=5">
+<script src="app.js?v=5" defer></script>
+<script src="worldcup.js?v=5" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -16,7 +20,7 @@
   <div class="wrap head-inner">
     <a class="brand" href="#home" aria-label="리메이트 홈"><img src="logo.png" alt="REMATE"></a>
     <nav aria-label="주 메뉴">
-      <a href="#film">브랜드 필름</a><a href="#catalog">제품 카탈로그</a><a class="nav-cta" href="#careers">채용</a>
+      <a href="#film">필름</a><a href="#catalog">카탈로그</a><a href="#worldcup">이상형 월드컵</a><a class="nav-cta" href="#careers">채용</a>
     </nav>
   </div>
 </header>
@@ -26,9 +30,8 @@
     <div class="hero-copy">
       <p class="eyebrow"><span class="dot"></span> REMATE / ANDROID REGENERATION</p>
       <h1>다시,<br>당신의 곁으로<span class="accent">.</span></h1>
-      <p class="lead">소중한 가족을, 고장 났다는 이유로 버리지 않도록.<br>리메이트는 당신과 안드로이드의 시간을 다시 이어갑니다.</p>
-      <div class="hero-actions"><a class="button primary" href="#catalog">제품 카탈로그 <span aria-hidden="true">↗</span></a><a class="button ghost" href="#film"><span aria-hidden="true">▶</span> 브랜드 필름</a></div>
-      <div class="hero-meta"><span><b>24</b> UNITS</span><span><b>2</b> YEARS A/S</span><span><b>2080</b> KOREA</span></div>
+      <p class="lead">소중한 가족을, 고장 났다는 이유로 버리지 않도록.</p>
+      <div class="hero-actions"><a class="button primary" href="#worldcup">이상형 월드컵 하기</a><a class="button ghost" href="#catalog">24명 전부 보기</a></div>
     </div>
     <div class="hero-media" id="film">
       <div class="media-bar"><span class="status"><span class="dot"></span> REMATE ORIGINAL FILM</span><span>00:20 / KR</span></div>
@@ -39,9 +42,9 @@
 </section>
 <section class="section catalog-section" id="catalog" tabindex="-1">
   <div class="wrap">
-    <div class="section-heading"><div><p class="eyebrow">01 / PRODUCT CATALOG</p><h2>당신에게 맞는,<br>하나의 기체.</h2></div><p>24종의 반려 안드로이드 제품을 소개합니다.<br>책장을 넘기듯 기체별 상세 브로슈어를 확인하세요.</p></div>
+    <div class="section-heading"><div><p class="eyebrow">01 / PRODUCT CATALOG</p><h2>당신에게 맞는,<br>하나의 기체.</h2></div></div>
     <div class="book-frame">
-      <div class="book-top"><span class="tiny-label"><span class="dot"></span> DIGITAL PRODUCT CATALOG</span><span id="book-status" role="status" aria-live="polite">1–2 / 25</span></div>
+      <div class="book-top"><span class="tiny-label"><span class="dot"></span> DIGITAL PRODUCT CATALOG</span><span id="book-status" role="status" aria-live="polite">1–2 / 24</span></div>
       <div class="book-stage" id="book-stage" aria-label="제품 카탈로그 책장">
         <button class="book-edge edge-prev" id="edge-prev" type="button" aria-label="책장 왼쪽 이전 페이지" disabled>‹</button><div id="book-pages" class="book-pages"></div><button class="book-edge edge-next" id="edge-next" type="button" aria-label="책장 오른쪽 다음 페이지">›</button>
       </div>
@@ -50,28 +53,42 @@
         <div class="book-control-middle"><div class="progress"><span id="book-progress"></span></div><span id="page-label">UNIT 01 · 한결 / UNIT 02 · 듀크</span></div>
         <button class="book-btn" id="next" type="button" aria-label="다음 페이지"> <span>다음</span> →</button>
       </div>
-      <p class="book-help">책장 양끝의 화살표를 누르거나 손가락으로 넘겨 보세요. 가운데 이미지를 누르면 확대됩니다.</p>
     </div>
     <details class="unit-index" id="unit-index">
       <summary>전체 24기 목차 <span>바로 이동 ↘</span></summary>
       <div class="index-grid" id="index-grid"></div>
     </details>
-    <noscript><p>페이지 넘기기 기능에는 자바스크립트가 필요합니다. <a href="unit-01.webp">1번 한결</a> · <a href="guide.webp">사용 안내</a></p></noscript>
+    <noscript><p>페이지 넘기기 기능에는 자바스크립트가 필요합니다. <a href="unit-01.webp">1번 한결</a></p></noscript>
   </div>
 </section>
-<section class="section" id="careers">
+<section class="cup" id="worldcup" tabindex="-1" aria-labelledby="cup-title">
   <div class="wrap">
-    <div class="section-heading"><div><p class="eyebrow">02 / CAREERS</p><h2>새로운 일상은<br>당신과 함께<span class="accent">.</span></h2></div><p>제품 재생의 첫걸음, 생활검수 테스터.<br>리메이트에서 반려 AI와 함께 일할 분을 찾습니다.</p></div>
-    <div class="careers-panel">
-      <div class="careers-content"><div class="badge">채용중 · 신입 및 경력직</div><h3>반려 AI 테스터 모집</h3><p>반려 안드로이드와 함께 생활하며 상태와 행동을 확인하고, 기록하는 일입니다.</p><div class="pay"><span>건당 최대</span><strong>200<small>만 원</small></strong><span>성과 인센티브 별도</span></div><dl class="facts"><div><dt>근무 형태</dt><dd>수습 3개월</dd></div><div><dt>근무 지원</dt><dd>숙식 무료 제공·수리비 회사 부담</dd></div><div><dt>우대 사항</dt><dd>관련 경력직 우대</dd></div></dl><p class="muted">검수 실패·취소 시 보수가 줄거나 없을 수 있습니다.</p><button type="button" class="button primary zoom-link" data-image="careers.webp" data-title="반려 AI 테스터 채용 공고">채용 공고 원문 보기 <span aria-hidden="true">↗</span></button></div>
-    </div>
+    <div class="cup-head"><h2 id="cup-title">이상형 월드컵</h2><p class="cup-round" id="cup-round" role="status" aria-live="polite"></p></div>
+    <div id="cup-stage" class="cup-stage"><div class="cup-intro"><div class="cup-fan" aria-hidden="true"><img src="face-09.webp?v=5" alt=""><img src="face-01.webp?v=5" alt=""><img src="face-15.webp?v=5" alt=""></div><p>24명 중 내 취향은 딱 한 명</p><button type="button" class="cup-start" id="cup-start">시작하기</button></div></div>
+    <div class="cup-tools" id="cup-tools" hidden><button type="button" id="cup-undo">↩ 이전 선택</button><button type="button" id="cup-reset">처음부터</button></div>
+    <noscript><p>이상형 월드컵에는 자바스크립트가 필요합니다.</p></noscript>
   </div>
 </section>
-<section class="support-strip" id="support">
-  <div class="wrap support-inner"><div><p class="eyebrow">PRODUCT CARE / A·S</p><h2>오래 함께하기 위한 사용 안내</h2><p>충전·등록·취급주의 사항 및 A/S 안내를 확인하세요.</p></div><button class="button light zoom-link" type="button" data-image="guide.webp" data-title="리메이트 공통 사용·A/S 안내">사용 안내 보기 ↗</button></div>
+<section class="ad" id="careers" aria-labelledby="ad-title">
+  <div class="ad-tape" aria-hidden="true"><div><span>급구 ★ 숙식 무료 ★ 신입 환영 ★ 급구 ★ 숙식 무료 ★ 신입 환영 ★ 급구 ★ 숙식 무료 ★ 신입 환영 ★ 급구 ★ 숙식 무료 ★ 신입 환영 ★ 급구 ★ 숙식 무료 ★ 신입 환영 ★ 급구 ★ 숙식 무료 ★ 신입 환영 ★ 급구 ★ 숙식 무료 ★ 신입 환영 ★ 급구 ★ 숙식 무료 ★ 신입 환영 ★&nbsp;</span><span>급구 ★ 숙식 무료 ★ 신입 환영 ★ 급구 ★ 숙식 무료 ★ 신입 환영 ★ 급구 ★ 숙식 무료 ★ 신입 환영 ★ 급구 ★ 숙식 무료 ★ 신입 환영 ★ 급구 ★ 숙식 무료 ★ 신입 환영 ★ 급구 ★ 숙식 무료 ★ 신입 환영 ★ 급구 ★ 숙식 무료 ★ 신입 환영 ★ 급구 ★ 숙식 무료 ★ 신입 환영 ★&nbsp;</span></div></div>
+  <div class="wrap ad-body">
+    <div class="ad-copy">
+      <h2 id="ad-title"><span class="ad-small">안드로이드랑 살면 최대</span><span class="ad-money"><b>200</b>만 원</span></h2>
+      <ul class="ad-perks"><li>숙식 <b>공짜</b></li><li>수리비 <b>공짜</b></li><li>신입 <b>OK</b></li></ul>
+      <button type="button" class="ad-cta zoom-link" data-image="careers.webp" data-title="반려 AI 테스터 채용 공고">테스터 지원하기 →</button>
+    </div>
+    <div class="ad-faces" aria-hidden="true"><img src="face-06.webp?v=5" alt="" loading="lazy"><img src="face-23.webp?v=5" alt="" loading="lazy"><strong>급구!</strong></div>
+  </div>
+</section>
+<section class="notice" id="support">
+  <div class="wrap">
+    <details><summary>유의사항</summary>
+      <div class="notice-body"><div><h3>채용</h3><ul><li>보수는 건당 0~200만 원, 출고 완료 시 지급</li><li>검수 실패·취소 시 보수가 줄거나 없을 수 있음</li><li>수습 3개월</li></ul></div><div><h3>제품</h3><ul><li>침수·충격·고온 노출, 임의 분해 금지</li><li>충전 중 발열·냄새가 나면 즉시 사용 중지</li><li>구매 후 2년 무상 A/S</li></ul><button class="text-link zoom-link" type="button" data-image="guide.webp" data-title="리메이트 공통 사용·A/S 안내">사용 안내 전체 보기</button></div></div>
+    </details>
+  </div>
 </section>
 </main>
 <footer><div class="wrap footer-grid"><a href="#home" aria-label="맨 위로"><img src="logo.png" alt="REMATE"></a><div><p>REMATE / 2080 KOREA</p><p class="muted">다시, 당신의 곁으로. · 반려 안드로이드 재생 전문 기업</p><p class="disclaimer">본 웹사이트는 창작 작품 세계관을 재현한 가상 기업 홈페이지입니다. 실제 채용·판매 서비스가 아닙니다.</p></div><a class="text-link" href="#home">BACK TO TOP ↑</a></div></footer>
-<dialog id="image-dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title">이미지 크게 보기</h2><button class="dialog-close" id="dialog-close" type="button" aria-label="확대 닫기">×</button></div><div class="dialog-scroll"><img id="dialog-image" alt=""></div><p class="dialog-tip">모바일에서 손가락으로 확대해 세부 내용을 확인하세요.</p></dialog>
+<dialog id="image-dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title">이미지 크게 보기</h2><button class="dialog-close" id="dialog-close" type="button" aria-label="확대 닫기">×</button></div><div class="dialog-scroll"><img id="dialog-image" alt=""></div></dialog>
 </body>
 </html>
